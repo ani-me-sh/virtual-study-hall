@@ -12,21 +12,30 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 
 from pathlib import Path
 
+import environ
+from django.core.exceptions import ImproperlyConfigured
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+env = environ.Env()
+# Variables already set in the shell take priority over the file.
+environ.Env.read_env(BASE_DIR / '.env')
 
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-# Obvious placeholder, not a secret, so it is safe to commit.
-SECRET_KEY = 'dev-only-placeholder-not-a-secret'
+SECRET_KEY = env('DJANGO_SECRET_KEY')
+# Django only rejects an empty key when something first uses it, so reject it at startup.
+if not SECRET_KEY:
+    raise ImproperlyConfigured('DJANGO_SECRET_KEY is empty')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = env.bool('DJANGO_DEBUG', default=False)
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = env.list('DJANGO_ALLOWED_HOSTS', default=[])
 
 
 # Application definition
@@ -74,12 +83,10 @@ WSGI_APPLICATION = 'config.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
-    }
-}
+DATABASES = {'default': env.db('DATABASE_URL')}
+# An empty or unrecognised URL would otherwise fail only at the first query.
+if not DATABASES['default'].get('ENGINE'):
+    raise ImproperlyConfigured('DATABASE_URL is empty or not a database URL')
 
 
 # Password validation
