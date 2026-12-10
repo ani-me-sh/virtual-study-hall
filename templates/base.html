@@ -15,7 +15,7 @@
         <li><a href="{% url 'home' %}">Rooms</a></li>
         {% if user.is_authenticated %}
           <li><a href="{% url 'rooms:create' %}">New room</a></li>
-          <li><span class="muted">{{ user.username }}</span></li>
+          <li><a href="{% url 'accounts:profile' %}">{{ user.username }}</a></li>
           <li>
             <form method="post" action="{% url 'logout' %}" class="inline">
               {% csrf_token %}

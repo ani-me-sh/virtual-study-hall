@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block title %}Profile{% endblock %}
+
+{% block content %}
+  <article class="narrow">
+    <hgroup>
+      <h1>{{ user.username }}</h1>
+      <p>{{ user.email }} · member since {{ user.date_joined|date:"j M Y, H:i" }}</p>
+    </hgroup>
+    <p class="muted">Times on this site are shown in <strong>{{ user.timezone }}</strong>.</p>
+
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {{ form }}
+      <button type="submit">Save profile</button>
+    </form>
+
+    <p><a href="{% url 'password_change' %}">Change password</a></p>
+  </article>
+{% endblock %}

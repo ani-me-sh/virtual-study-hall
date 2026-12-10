@@ -1,3 +1,5 @@
+from zoneinfo import available_timezones
+
 from django import forms
 from django.contrib.auth.forms import UserCreationForm
 
@@ -15,3 +17,15 @@ class SignUpForm(UserCreationForm):
         if User.objects.filter(email__iexact=email).exists():
             raise forms.ValidationError('An account with this email already exists.')
         return email
+
+
+class ProfileForm(forms.ModelForm):
+    timezone = forms.ChoiceField(
+        label='Time zone',
+        choices=[(tz, tz) for tz in sorted(available_timezones())],
+    )
+
+    class Meta:
+        model = User
+        fields = ['first_name', 'timezone']
+        labels = {'first_name': 'Display name'}
