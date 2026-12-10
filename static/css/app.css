@@ -34,3 +34,25 @@
   align-items: center;
   justify-content: center;
 }
+
+.narrow {
+  max-width: 40rem;
+}
+
+.message {
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--pico-primary);
+  background: var(--pico-card-sectioning-background-color);
+}
+
+.message.error,
+.message.warning {
+  border-left-color: var(--pico-del-color);
+}
+
+.errorlist {
+  color: var(--pico-del-color);
+  list-style: none;
+  padding: 0;
+  margin: 0 0 0.5rem;
+}

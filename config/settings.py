@@ -83,6 +83,8 @@ WSGI_APPLICATION = 'config.wsgi.application'
 
 # Set before the first migrate: Django's tables point at this model.
 AUTH_USER_MODEL = 'accounts.User'
+# Naive for now: log in through the admin. Our own login page replaces this later.
+LOGIN_URL = 'admin:login'
 
 
 # Database

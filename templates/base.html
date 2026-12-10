@@ -13,11 +13,16 @@
       <ul><li><a href="{% url 'home' %}" class="brand">StudyHall</a></li></ul>
       <ul>
         <li><a href="{% url 'home' %}">Rooms</a></li>
+        <li><a href="{% url 'rooms:create' %}">New room</a></li>
       </ul>
     </nav>
   </header>
 
   <main class="container">
+    {% for message in messages %}
+      <p class="message {{ message.tags }}" role="status">{{ message }}</p>
+    {% endfor %}
+
     {% block content %}{% endblock %}
   </main>
 

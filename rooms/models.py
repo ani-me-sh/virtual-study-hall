@@ -1,5 +1,15 @@
+import secrets
+
 from django.conf import settings
 from django.db import models
+from django.urls import reverse
+from django.utils.text import slugify
+
+
+def make_slug(name):
+    # A random suffix keeps slugs unique without a check-then-insert race.
+    base = slugify(name)[:80] or 'room'
+    return f'{base}-{secrets.token_hex(3)}'
 
 
 class Room(models.Model):
@@ -20,3 +30,6 @@ class Room(models.Model):
 
     def __str__(self):
         return self.name
+
+    def get_absolute_url(self):
+        return reverse('rooms:detail', args=[self.slug])
