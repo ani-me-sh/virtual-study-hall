@@ -22,5 +22,7 @@ from core import views
 urlpatterns = [
     path('', views.home, name='home'),
     path('rooms/', include('rooms.urls')),
+    path('accounts/', include('accounts.urls')),
+    path('accounts/', include('django.contrib.auth.urls')),
     path('admin/', admin.site.urls),
 ]
