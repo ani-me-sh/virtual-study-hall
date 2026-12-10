@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}Rooms{% endblock %}
+
+{% block content %}
+  <hgroup>
+    <h1>Study rooms</h1>
+    <p>Pick a room and focus together.</p>
+  </hgroup>
+
+  <section class="room-grid">
+    {% for room in page_obj %}
+      <article>
+        <header>
+          <a href="{% url 'rooms:detail' room.slug %}"><strong>{{ room.name }}</strong></a>
+          {% if room.topic %}<span class="tag">{{ room.topic }}</span>{% endif %}
+        </header>
+        <p>{{ room.description|truncatechars:120|default:"No description yet." }}</p>
+        <footer><small class="muted">by {{ room.owner.username }}</small></footer>
+      </article>
+    {% empty %}
+      <p>No public rooms yet.</p>
+    {% endfor %}
+  </section>
+
+  {% if page_obj.has_other_pages %}
+    <nav class="pagination" aria-label="Pages">
+      {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}">Previous</a>{% endif %}
+      <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+      {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}">Next</a>{% endif %}
+    </nav>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,36 @@
+/* Small additions on top of Pico. Pico styles plain HTML elements. */
+
+.brand {
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+
+.muted {
+  color: var(--pico-muted-color);
+}
+
+.room-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 1rem;
+}
+
+.room-grid article {
+  margin: 0;
+}
+
+.tag {
+  display: inline-block;
+  padding: 0 0.5rem;
+  border-radius: 1rem;
+  background: var(--pico-secondary-background);
+  color: var(--pico-secondary-inverse);
+  font-size: 0.8rem;
+}
+
+.pagination {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: center;
+}

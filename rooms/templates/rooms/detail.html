@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ room.name }}{% endblock %}
+
+{% block content %}
+  <hgroup>
+    <h1>{{ room.name }}</h1>
+    <p>
+      {% if room.topic %}<span class="tag">{{ room.topic }}</span>{% endif %}
+      {% if room.is_private %}<span class="tag">private</span>{% endif %}
+      <small class="muted">by {{ room.owner.username }} · created {{ room.created_at|date:"j M Y, H:i" }}</small>
+    </p>
+  </hgroup>
+
+  <p>{{ room.description|linebreaksbr|default:"No description yet." }}</p>
+{% endblock %}
