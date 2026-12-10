@@ -20,9 +20,3 @@ htmlcov/
 .vscode/*
 .DS_Store
 Thumbs.db
-
-CLAUDE.md
-notes/
-docs/
-specs/
-.claude/
