@@ -143,6 +143,16 @@ STATICFILES_DIRS = [BASE_DIR / 'static']
 
 MAILERS = {
     'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
+        'BACKEND': 'django.core.mail.backends.smtp.EmailBackend',
+        'OPTIONS': {
+            'host': env('EMAIL_HOST'),
+            'port': env.int('EMAIL_PORT'),
+            'username': env('EMAIL_HOST_USER', default=''),
+            'password': env('EMAIL_HOST_PASSWORD', default=''),
+            'use_tls': env.bool('EMAIL_USE_TLS', default=False),
+            # Without a timeout, a dead mail server hangs the request.
+            'timeout': 10,
+        },
     },
 }
+DEFAULT_FROM_EMAIL = env('DEFAULT_FROM_EMAIL')

@@ -15,6 +15,7 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
+from django.contrib.auth import views as auth_views
 from django.urls import include, path
 
 from core import views
@@ -23,6 +24,15 @@ urlpatterns = [
     path('', views.home, name='home'),
     path('rooms/', include('rooms.urls')),
     path('accounts/', include('accounts.urls')),
+    # Our reset view sends a text + HTML email; the rest of the auth URLs are Django's.
+    path(
+        'accounts/password_reset/',
+        auth_views.PasswordResetView.as_view(
+            email_template_name='registration/password_reset_email.txt',
+            html_email_template_name='registration/password_reset_email.html',
+        ),
+        name='password_reset',
+    ),
     path('accounts/', include('django.contrib.auth.urls')),
     path('admin/', admin.site.urls),
 ]
