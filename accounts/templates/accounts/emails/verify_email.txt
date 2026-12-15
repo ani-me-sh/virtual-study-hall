@@ -1,0 +1,7 @@
+Hi {{ user.username }},
+
+Confirm your StudyHall email by opening this link (valid for 3 days):
+
+{{ url }}
+
+If you didn't sign up, ignore this email.

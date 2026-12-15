@@ -17,6 +17,9 @@ def room_detail(request, slug):
 
 @login_required
 def create_room(request):
+    if not request.user.email_verified:
+        messages.warning(request, 'Confirm your email before creating a room.')
+        return redirect('accounts:profile')
     if request.method == 'POST':
         form = RoomForm(request.POST)
         if form.is_valid():

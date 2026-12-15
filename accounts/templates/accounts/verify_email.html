@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block title %}Confirm email{% endblock %}
+
+{% block content %}
+  <article class="narrow">
+    {% if valid %}
+      <h1>Confirm your email</h1>
+      <p>Confirm <strong>{{ email }}</strong> as your StudyHall address.</p>
+      <form method="post">
+        {% csrf_token %}
+        <button type="submit">Confirm email</button>
+      </form>
+    {% else %}
+      <h1>Link not valid</h1>
+      <p>This link is broken or expired. Log in and ask for a new one on your profile.</p>
+    {% endif %}
+  </article>
+{% endblock %}

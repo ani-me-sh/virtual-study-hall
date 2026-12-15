@@ -17,3 +17,4 @@ class User(AbstractUser):
         default='Asia/Kathmandu',
         validators=[validate_timezone],
     )
+    email_verified = models.BooleanField(default=False)
